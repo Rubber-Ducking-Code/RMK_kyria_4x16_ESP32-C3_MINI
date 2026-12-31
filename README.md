@@ -1,6 +1,8 @@
 This is a project keyboard using the RMK software on a 4x16 kyria split wireless keyboard.
 3D printed and hand wired with a ESP32-C3_MINI
 
+Note: This is a work in progress for a personal keyboard project using RMK
+
 RMK Git Repo here:
 https://github.com/rmk-rs/rmk
 
