@@ -1,0 +1,238 @@
+[keyboard]
+name = "RMK4x16_split_wireless_handwired-kyria_ESP32-C3_MINI"
+product_name = "RMK5x16_split_wireless_handwired-kyria_ESP32-C3_MINI"
+vendor_id = 0x4c4b
+product_id = 0x4643
+manufacturer = "RMK"
+chip = "esp32c3"
+usb_enable = false
+
+[ble]
+enabled = true
+
+
+
+
+[layout]
+rows = 4
+cols = 16
+map = """                                                              # [2] ONLY adds a 2 horizontal gap in the rendered layout
+(0, 0, L)   (0, 1, L)   (0, 2, L)   (0, 3, L)   (0, 4, L)   (0, 5, L)                             [6]                              (0, 10, R)  (0, 11, R)   (0, 12, R)   (0, 13, R)    (0, 14, R)   (0, 15, R)
+(1, 0, L)   (1, 1, L)   (1, 2, L)   (1, 3, L)   (1, 4, L)   (1, 5, L)                             [6]                              (1, 10, R)  (1, 11, R)   (1, 12, R)   (1, 13, R)    (1, 14, R)   (1, 15, R)
+(2, 0, L)   (2, 1, L)   (2, 2, L)   (2, 3, L)   (2, 4, L)   (2, 5, L)                             [6]                              (2, 10, R)  (2, 11, R)   (2, 12, R)   (2, 13, R)    (2, 14, R)   (2, 15, R)
+(3, 0, L)   (3, 1, L)   (3, 2, L)   (3, 3, L)   (3, 4, L)   (3, 5, L)   (3, 6, L)   (3, 7, L)     [2]      (3, 8, R)   (3, 9, R)   (3, 10, R)  (3, 11, R)   (3, 12, R)   (3, 13, R)    (3, 14, R)   (3, 15, R)
+            [3]                     (4, 3, L)   (4, 4, L)   (4, 5, L)   (4, 6, L)   (4, 7, L)     [2]      (4, 8, R)   (4, 9, R)   (4, 10, R)  (4, 11, R)   (4, 12, R)                 [3]
+"""
+
+[split]
+coonection = "ble"
+
+# RMK uses col2row as the default matrix diode direction, if you want to use a row2col matrix, add `row2col = true`
+# row2col = true
+
+# LEFT HALF
+[split.central]
+rows = 4
+cols = 8
+row_offset = 0
+col_offset = 0
+
+[split.central.matrix]
+row_pins = ["GPIO0", "GPIO1", "GPIO2", "GPIO3"]
+col_pins = ["GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO20", "GPIO21"] # Change GPIO5 to GPIO4? 
+
+# RIGHT HALF
+[split.peripheral]
+rows = 4
+cols = 8
+row_offset = 0
+col_offset = 8          # offsets column on Right keyboard to start 8 over from 0
+
+[split.peripheral.matrix]
+row_pins = ["GPIO0", "GPIO1", "GPIO2", "GPIO3"]
+col_pins = ["GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO20", "GPIO21"] # Change GPIO5 to GPIO4? 
+
+
+
+
+[behavior]
+
+morses =  [
+    #examples
+    #{ tap = "F1", hold = "MO(1)", double_tap = "F2" },
+    #{ tap_actions = ["F1", "F2", "F3", "F4", "F5"], hold_actions = ["MO(1)", "MO(2)", "MO(3)", "MO(4)", "MO(5)"] },
+
+    # Letter aliases    
+    { tap = "C", double_tap = "X" },                                    #TD(0)      # Cc Xx
+    { tap = "V", double_tap = "Z" },                                    #TD(1)      # Vv Zz
+
+    # symbol aliases    
+    { tap = "WM(Kc9, lsft)", double_tap = "WM(Kc0, lsft)" }             #TD(2)      # ( )
+    { tap = "WM(lbrc, lsft)", double_tap = "WM(rcbr, lsft)" }           #TD(3)      # { }
+    { tap = "lbrc", double_tap = "rbrc" }                               #TD(4)      # [ ]
+    { tap = "WM(comm, lsft)", double_tap = "WM(Dot, lsft)" }            #TD(5)      # < >
+    { tap = "slsh", double_tap = "bsls" }                               #TD(6)      # / \
+    { tap = "WM(mins, lsft)", double_tap = "mins" }                     #TD(7)      # _ -
+    { tap = "eql", double_tap = "WM(eql, lsft)" }                       #TD(8)      # = +
+    { tap = "Dot", double_tap = "comm" }                                #TD(9)      # . ,
+    { tap = "WM(quot, lsft)", double_tap = "quot" }                     #TD(10)     # ' "
+    { tap = "scln", double_tap = "WM(scln, lsft)" }                     #TD(11)     # ; :
+
+
+    #Hold tap
+    { tap = "bspc", hold = "lctl" }                                     #TD(12)     # Backspace held down Ctrl
+    { tap = "spc", hold = "lsft" }                                      #TD(13)     # Space held down Shift
+
+    #Layer shifts
+    { tap = "spc", hold = "MO(1)" }                                                         #TD(14)     # Space held down Layer 1 - SYMBOLS
+    { tap = "Home, WM(Home, lsft), WM(Home, lctl), WM(Home, CTRL_SHFT)", hold = "MO(2)" }   #TD(15)     # Home, held down Layer 2 - NAVIGATION
+    { tap = "End, WM(End, lsft), WM(End, lctl), WM(End, CTRL_SHFT) ", hold = "MO(4)" }      #TD(16)     # End, held down Layer 4 - NUMBERS 
+    
+]
+
+
+
+[aliases]
+
+# Letter aliases
+C_X = TD(0)                             # C and X
+V_Z = TD(1)                             # V and Z
+
+# symbol aliases
+PAREN = TD(2)                           # ( )
+CURLY = TD(3)                           # { }
+SQR = TD(4)                             # [ ]
+ANGLE = TD(5)                           # < >
+R_ANGLE = WM(Dot, lsft)                 # >
+SLASH = TD(6)                           # / 
+UNDR_DSH = TD(7)                        # _ 
+EQL_PLS = TD(8)                         # = 
+DOT_COMMA = TD(9)                       # . 
+QUOTES = TD(10)                         # " 
+SEMI_COL = TD(11)                       # ; 
+COLON = WM(scln, lsft)                  # :
+PIPE = WM(bsls, lsft)                   # |
+HASH = nuhs                             # #
+TILDE = WM(nuhs, lsft)                  # ~
+EXCLM = WM(Kc1, lsft)                   # !
+AT = WM(Kc2, lsft)                      # @
+DOLLAR = WM(Kc4, lsft)                  # $
+PERC = WM(Kc5, lsft)                    # %
+CIRC = WM(Kc6, lsft)                    # ^
+ASTRI = WM(Kc8, lsft)                   # *
+QUEST = WM(slsh, lsft)                  # ?
+
+
+# Hold tap
+BKSP_LCTL = TD(12)                      # Backspace, held down Ctrl
+SPC_SHFT = TD(13)                       # Space, held down Shift
+
+
+# Layers _ Hold tap
+SPC_SYMB = TD(14)                       # Space, Symbols Layer on Hold
+HOME_NAV = TD(15)                       # Home, Navigation Layer on Hold
+END_NUM = TD(16)                        # End, Numbers Layer on Hold
+
+
+# Combos
+MEH = (lctl, lsft, lalt)                # Left Control, Left Shift, Left Alt
+HYPER = (lctl, lsft, lalt, l_gui)       # Left Control, Left Shift, Left Alt, Left GUI
+CTRL_SHFT = (lctl, lsft)                # Left Control, Left Shift
+CTRL_GUI = (lctl, l_gui)                # Left Control, Left GUI
+SHFT_ALT = (lsft, lalt)                 # Left Shift, Left Alt
+SHFT_GUI = (lsft, l_gui)                # Left Shift, Left GUI
+ALT_GUI = (l_alt, l_gui)                # Left Alt, Left GUI
+CTRL_ALT_GUI = (lctl, lalt, l_gui)      # Left Control, Left Alt, Left GUI
+CTRL_SHFT_GUI = (lctl, lsft, l_gui)     # Left Control, Left Shift, Left GUI
+ALT_SHFT_GUI = (l_alt, lsft, l_gui)     # Left Alt, Left Shift, Left GUI
+
+
+[keymap]
+layers = 8
+
+                                                         # LEFT HALF         |           RIGHT HALF
+
+[[keymap.layer]] # layer 0 
+
+name = "BASE"
+keys = """
+esc         B           C           D       E       del                                                     TRNS           P           U           L           J           TRNS
+Tab         O           I           E       A       ent                                                     TRNS           S           T           R           G           TRNS
+lctl        Y           C_X         K       D       Tab           TRNS         TRNS             TRNS        TRNS           M           N           V_Z         W           TRNS
+                                    TRNS    TRNS    HOME_NAV      SPC_SYMB     TRNS             TRNS        SPC_SHFT       END_NUM     TRNS        TRNS
+"""
+
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 1 - SYMBOL
+
+name = "SYMBOL"
+keys = """
+_   CIRC    PIPE     AT         AMPER       _                            _   DOLLAR      HASH        ASTRI   AMPER        _
+_   COLON   QUOTES   SEMI_COL   DOT_COMMA   _                            _   CURLY       PAREN       SQR     ANGLE        _
+_   TILDE   SLASH    QUEST      EXCLM       _   _   _            _   _   _   UNDR_DSH    EQL_PLS     PERC    R_ANGLE      _
+                     _          _           _   _   _            _   _   _   _           _
+"""
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 2 - NAVIGATION
+
+name = "NAVIGATION"
+keys = """
+_   _   _   _   _   _                           _   Home    Up      End     _   _
+_   _   _   _   _   _                           _   Left    Down    Right   _   _
+_   _   _   _   _   _   _   _           _   _   _   _       Down    _   _   _
+            _   _   _   _   _           _   _   _   _       _
+"""
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 3 - FUNCTIONS
+
+name = "FUNCTIONS"
+keys = """
+F1   F2   F3   F4   F5   F6                             F7      F8      F9      F10     F11   F12
+_    _    _    _    _   l_alt                           l_alt   Left    Up      Right   _     _
+_    _    _    _    _   _       _   _           _   _   _       _       Down    _       _     _
+               _    _   _       _   _           _   _   _       _       _
+"""
+
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 4 - NUMBERS
+
+name = "NUMBERS"
+keys = """
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   1   3   5   7   9                           0   8   6   4   2   _
+_   _   _   _   _   _   _   _           _   _   _   _   _   _   _   _
+            _   _   _   _   _           _   _   _   _   _
+"""
+
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 5 - UN-NAMED
+
+name = "UN-NAMED"
+keys = """
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _   _   _           _   _   _   _   _   _   _   _
+            _   _   _   _   _           _   _   _   _   _
+"""
+
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 6 - UN-NAMED2
+
+name = "UN-NAMED2"
+keys = """
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _   _   _           _   _   _   _   _   _   _   _
+            _   _   _   _   _           _   _   _   _   _
+"""
+
+                                                         # LEFT HALF         |           RIGHT HALF
+[[keymap.layer]] # layer 7 - UN-NAMED3
+
+name = "UN-NAMED3"
+keys = """
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _                           _   _   _   _   _   _
+_   _   _   _   _   _   _   _           _   _   _   _   _   _   _   _
+            _   _   _   _   _           _   _   _   _   _
+"""
